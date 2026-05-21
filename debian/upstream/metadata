@@ -1,5 +1,6 @@
 ---
 Archive: CPAN
-Contact: Andy Wardley <abw@wardley.org>
-Name: Template-Toolkit
-Repository: https://github.com/abw/Template2
+Bug-Database: https://github.com/abw/Template2/issues
+Bug-Submit: https://github.com/abw/Template2/issues/new
+Repository: https://github.com/abw/Template2.git
+Repository-Browse: https://github.com/abw/Template2

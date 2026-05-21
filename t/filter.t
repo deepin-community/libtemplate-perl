@@ -6,7 +6,7 @@
 #
 # Written by Andy Wardley <abw@wardley.org>
 #
-# Copyright (C) 1996-2014 Andy Wardley.  All Rights Reserved.
+# Copyright (C) 1996-2020 Andy Wardley.  All Rights Reserved.
 # Copyright (C) 1998-2000 Canon Research Centre Europe Ltd.
 #
 # This is free software; you can redistribute it and/or modify it
@@ -18,7 +18,7 @@ use strict;
 use warnings;
 use lib qw( ./lib ../lib );
 use Template::Filters;
-use Template qw( :status );
+use Template;
 use Template::Parser;
 use Template::Test;
 use Template::Constants qw( :debug );
@@ -945,12 +945,12 @@ fOOBAR
 -- test --
 [% "foo(bar)" | uri %]
 -- expect --
-foo(bar)
+foo%28bar%29
 
 -- test --
 [% "foo(bar)" | url %]
 -- expect --
-foo(bar)
+foo%28bar%29
 
 -- test --
 [% use_rfc3986;

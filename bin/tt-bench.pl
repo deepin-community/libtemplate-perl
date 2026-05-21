@@ -20,6 +20,7 @@ use strict;
 use Template;
 use Template::Stash;
 use Template::Stash::XS;
+use Template::Plugin::CGI; # might be a different dist
 use BSD::Resource;
 use CGI;
 
@@ -124,7 +125,7 @@ if (@ARGV) {
 } else {
   $template = "$TMPDIR/testing.tmpl";
   unlink $template;
-  open FH, ">$template"; 
+  open FH, ">", $template;
   while(<DATA>) { last if /^__END__/; print FH; } close FH;
 }
 

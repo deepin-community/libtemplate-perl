@@ -11,6 +11,267 @@
 #========================================================================
 
 #-----------------------------------------------------------------------
+# Version 3.102
+#------------------------------------------------------------------------
+
+Improvements:
+* #307 Don't calculate args unless and until they are needed
+* #307 Don't go through the importing of the hash if there is none.
+* #307 No need to check for definedness before calling ref
+* #305 Docs: Added info about accessing values with complex keys from hash
+* #316 Split ttree bin code into a re-usable module
+
+Bug Fixes:
+* #309 remove extraneous import arguments when loading Template
+* #310 remove more extraneous import arguments from tests.
+* #318 Correct path splitting on Win32
+
+#-----------------------------------------------------------------------
+# Version 3.101
+#------------------------------------------------------------------------
+
+Improvements:
+* Added meta() method to Template::Document to return all META items
+
+Bug Fixes:
+* Fixed incorrect line numbers when using outline tags
+* Fixed incorrect Apache::Util(s) module in t/html.t
+
+#-----------------------------------------------------------------------
+# Version 3.100
+#------------------------------------------------------------------------
+
+Improvements:
+* Template::Plugin::CGI removed to be used as a separate distro. (Sawyer X)
+
+#-----------------------------------------------------------------------
+# Version 3.010 - 13th December 2021
+#------------------------------------------------------------------------
+
+Bug Fixes:
+* Fix breakage when VMethods is loaded before Stash. (Felipe Gasper)
+* Fix unicode issues in Plugin::Date (Nicolas R)
+* Use "defined" instead of "//" because the latter is not available in Perl v5.8. (Louis Strous)
+* Fix FILTER redirect does not honor binmode (Louis Strous)
+
+Improvements:
+* Avoid anonymous hash warnings starting with Perl 5.35.2 (Graham Ollis)
+* Use Data::Dumper as an object. (Justin Wheeler)
+* ttree: Rename --assets to --copy_dir. (Johan Vromans)
+* ttree: Implement assets directories. (Johan Vromans)
+
+Tests:
+* Fix t/zz-plugin-cycle.t errors (Nicolas R)
+* Test for Dumper global vars. (Justin Wheeler)
+* Remove unused _dump code (Nicolas R)
+* Fixed tests failing on MacOS Catalina due to Dynaloader and relative paths (Andy Wardley)
+
+Documentation:
+* Update README.md (philip r brenan)
+* Add support group to README and Template.pm. (Johan Vromans)
+* Make the process() documentation clearer. (Dave Cross)
+
+#-----------------------------------------------------------------------
+# Version 3.009 - 13th July 2020
+#------------------------------------------------------------------------
+
+* Revert "Allow SET to have FILTER used in it"
+
+#-----------------------------------------------------------------------
+# Version 3.008 - 30th March 2020
+#------------------------------------------------------------------------
+
+* Bump version requirement for CGI.pm
+* Fix taint issue in Template::Provider (jwakely)
+* Allow SET to have FILTER used in it (dracos)
+
+#-----------------------------------------------------------------------
+# Version 3.007 - 27th January 2020
+#------------------------------------------------------------------------
+
+* Fixes cpanm by adding VERSION to Template/Toolkit.pm
+
+#-----------------------------------------------------------------------
+# Version 3.006 - 16th January 2020
+#------------------------------------------------------------------------
+
+* Fix t/date.t timezone issue introduced when adding '%z' support
+
+#-----------------------------------------------------------------------
+# Version 3.005 - 15th January 2020
+#------------------------------------------------------------------------
+
+* Add encoding option to Datafile plugin
+* Add support for '%z' in Date plugin.
+* Fix for WHILE_MAX which was stopping one iteration earlier.
+* Refresh contributor list
+* Update Copyrights for year 2020
+
+#-----------------------------------------------------------------------
+# Version 3.004 - 13th January 2020
+#------------------------------------------------------------------------
+
+* Use three-args open which fix an issue in Datafile plugin
+as reported by Mikhail Klyuchnikov from Positive Technologies.
+
+#-----------------------------------------------------------------------
+# Version 3.003 - 27th December 2019
+#------------------------------------------------------------------------
+
+* Revert 'Ensure we only load plugins once per context' which was breaking
+multiple plugins including: Template-Plugin-Autoformat, Template-DBI,
+Template-Plugin-Map, Template-XML...
+
+* Fix _fetch when mtime is not provided by the plugin.
+This is fixing Template-Provider-FromDATA.
+
+* Add an additional GitHub Actions workflow to check plugins for future releases.
+
+#-----------------------------------------------------------------------
+# Version 3.002 - 23rd December 2019
+#------------------------------------------------------------------------
+
+* Stop warning when updating from version 1 which was released 20 years ago
+
+#-----------------------------------------------------------------------
+# Version 3.001 - 23rd December 2019
+#------------------------------------------------------------------------
+
+* Remove 'use vars' and officially drop 5.6 support.
+
+* Remove old_new function from Template::Plugin
+
+#-----------------------------------------------------------------------
+# Version 3.000 - 23rd December 2019
+#------------------------------------------------------------------------
+
+* Bump all packages versions to 3.000
+
+* Switch to github actions for CI testing
+
+* @nataraj-hates-MS-for-stealing-github fixed a minor metacpan POD issue
+  with Template::Manual::Config
+
+* Display github actions CI status in README
+
+* Reverted behavior change to import vmethod and updated documentation to clarify that it chains.
+
+* Use XSLoader for Template::Stash::XS
+
+* Cache compiled filename so we don't have to figure it out multiple times
+
+* Speed up Template Toolkit template by about 10% with single quotes
+
+* Avoid a double stat in Provider.pm by caching the mtime.
+
+* Avoid destruction segfault on Template objects due to global destruction issues.
+
+* Avoid requiring in modules that are already loaded.
+
+* Switch win32 logic to a constant to speed up processing speed
+
+* Switch from regexes to simple string checks to speed up parsing.
+
+* Ensure we only load plugins once per context.
+
+* Reduce the number of stat()s needed to find a compiled template.
+
+* Optimize get_next overhead for frequent calls by avoiding AUTOLOAD.
+
+* Reduce Template Toolkit get_next overhead
+
+* Update with yapp parser using sort()
+
+* Add BEGIN blocks to Template::Grammar
+
+* Set date to epoch when doing date.format(0)
+
+* Reduce op complexity in some regexes to reduce overhead.
+
+#-----------------------------------------------------------------------
+# Version 2.29 - 29th April 2019
+#------------------------------------------------------------------------
+
+* G. Flohr fixed multiple weaken cyclic reference
+
+#-----------------------------------------------------------------------
+# Version 2.28 - 11th October 2018
+#------------------------------------------------------------------------
+
+* Add and enable Travis CI to track GitHub Pull Requests
+
+* Template is now using GitHub as the official Bug Tracker
+
+* Nicolas R. fixed a circular reference in Template::Plugin::Filter
+  https://github.com/abw/Template2/issues/152
+
+* Nicolas R. adjusted group regexes to not be greedy
+  https://github.com/abw/Template2/issues/94
+
+* Nicolas R. added unit tests to cover regression from RT 91172
+  https://github.com/abw/Template2/issues/122
+
+* Nicolas R. added support for template files having mtime=0
+  https://github.com/abw/Template2/issues/102
+
+* Todd Rinaldo fixed rand calls with no args in Math plugin
+  https://github.com/abw/Template2/issues/155
+
+* Todd Rinaldo corrected ttree 2.22 logic change
+  https://github.com/abw/Template2/issues/148
+
+* Todd Rinaldo turned off automated testing for tests using optional modules
+  https://github.com/abw/Template2/issues/156
+
+* Nicolas R. adjusted unit tests to not force Stash::XS
+
+* Nicolas R. added a pre allocated buffer in Stash.xs to avoid malloc/free
+  https://github.com/abw/Template2/issues/82
+
+* Nicolas R. optmized Template::Parser by avoiding a dummy sub
+  https://github.com/abw/Template2/issues/83
+
+* Nicolas R. optimized Template:Directive by using index
+  https://github.com/abw/Template2/issues/84
+
+* Nicolas R. adjust _dotop logic in Stash for perl 5.28 and earlier
+  https://github.com/abw/Template2/issues/81
+
+* Todd Rinaldo documented VMethod method called 'item'
+  https://github.com/abw/Template2/issues/90
+
+* Nicolas R. adjusted t/filter.t after recent switch to RFC3986
+  https://github.com/abw/Template2/issues/179
+
+* Nicolas R. fixed warnings from t/cgi.t
+  https://github.com/abw/Template2/issues/178
+
+* Ivan Krylov added STRICT option to ttree
+  https://github.com/abw/Template2/issues/81
+
+* Kent Fredric fixed relative path handling in templates on Perl 5.26+
+  https://github.com/abw/Template2/issues/80
+
+* Tom Delmas fixed some typo from documentation
+  https://github.com/abw/Template2/issues/76
+
+* Matthew Somerville switched uri/url to use RFC3986
+  updated the documentation to match the history.
+  https://github.com/abw/Template2/issues/35
+
+* Sebastien Deseille used remove_tree helper to remove directories
+  https://github.com/abw/Template2/issues/67
+
+* Nick Hibma - Add Sortkeys to DUMPER_ARGS
+  https://github.com/abw/Template2/issues/64
+
+* E. Choroba added a warn on duplicate block name
+  https://github.com/abw/Template2/issues/61
+
+* Jason Lewis fixed some typo in ttree.pod
+  https://github.com/abw/Template2/issues/58
+
+#-----------------------------------------------------------------------
 # Version 2.27 - 13th December 2016
 #------------------------------------------------------------------------
 
