@@ -29,7 +29,6 @@ eval "use Date::Calc";
 my $got_date_calc = 0;
 $got_date_calc++ unless $@;
 
-
 $Template::Test::DEBUG = 0;
 
 my $format = {

@@ -1,0 +1,4 @@
+# need optional modules
+Template/Plugin/Image.pm
+Template/Plugin/Pod.pm
+

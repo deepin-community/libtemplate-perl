@@ -5,10 +5,13 @@ bin/tt2inst
 bin/ttree
 Changes
 HACKING
+HACKING.md
 images/tt2power.gif
 images/ttdotorg.gif
 INSTALL
+INSTALL.md
 lib/Template.pm
+lib/Template/App/ttree.pm
 lib/Template/Base.pm
 lib/Template/Config.pm
 lib/Template/Constants.pm
@@ -37,7 +40,6 @@ lib/Template/Namespace/Constants.pm
 lib/Template/Parser.pm
 lib/Template/Plugin.pm
 lib/Template/Plugin/Assert.pm
-lib/Template/Plugin/CGI.pm
 lib/Template/Plugin/Datafile.pm
 lib/Template/Plugin/Date.pm
 lib/Template/Plugin/Directory.pm
@@ -74,23 +76,23 @@ lib/Template/Tutorial/Web.pod
 lib/Template/View.pm
 lib/Template/VMethods.pm
 Makefile.PL
-MANIFEST
-META.yml			Module meta-data (added by MakeMaker)
+MANIFEST			This list of files
+META.yml
 parser/Grammar.pm.skel
 parser/Parser.yp
 parser/README
 parser/yc
-README
+README.md
 t/anycase.t
 t/args.t
 t/assert.t
 t/base.t
 t/binop.t
 t/block.t
+t/block_duplicate.t
 t/blocks.t
 t/capture.t
 t/case.t
-t/cgi.t
 t/chomp.t
 t/compile1.t
 t/compile2.t
@@ -102,6 +104,8 @@ t/constants.t
 t/context.t
 t/datafile.t
 t/date.t
+t/date_offset.t
+t/date_utf8.t
 t/debug.t
 t/directive.t
 t/directry.t
@@ -125,10 +129,15 @@ t/lib/Template/Plugin/ProcBar.pm
 t/lib/Template/Plugin/ProcFoo.pm
 t/lib/Template/Plugin/Simple.pm
 t/list.t
+t/load_order_vmethods_stash.t
 t/macro.t
 t/math.t
+t/math_rand.t
+t/meta.t
+t/mtime-zero.t
 t/object.t
 t/outline.t
+t/outline_line.t
 t/output.t
 t/parser.t
 t/parser2.t
@@ -137,6 +146,7 @@ t/plusfile.t
 t/pod.t
 t/prefix.t
 t/proc.t
+t/process-relative.t
 t/process.t
 t/process_dir.t
 t/provider.t
@@ -221,7 +231,6 @@ t/trace_vars.t
 t/try.t
 t/unicode.t
 t/url.t
-t/url2.t
 t/vars.t
 t/varsv1.t
 t/view.t
@@ -232,6 +241,9 @@ t/vmethods/text.t
 t/while.t
 t/wrap.t
 t/wrapper.t
+t/zz-plugin-cycle.t
+t/zz-plugin-leak-gh-213.t
+t/zz-plugin-leak-rt-46691.t
 t/zz-plugin-leak.t
 t/zz-pmv.t
 t/zz-pod-coverage.t

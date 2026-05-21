@@ -12,7 +12,7 @@
 #   Andy Wardley <abw@wardley.org>
 #
 # COPYRIGHT
-#   Copyright (C) 1996-2007 Andy Wardley.  All Rights Reserved.
+#   Copyright (C) 1996-2022 Andy Wardley.  All Rights Reserved.
 #
 #   This module is free software; you can redistribute it and/or
 #   modify it under the same terms as Perl itself.
@@ -46,7 +46,7 @@ use constant ACCEPT   => 1;
 use constant ERROR    => 2;
 use constant ABORT    => 3;
 
-our $VERSION = 2.89;
+our $VERSION = '3.100';
 our $DEBUG   = 0 unless defined $DEBUG;
 our $ERROR   = '';
 
@@ -283,8 +283,9 @@ sub text_splitter {
             (?:
               (?:
               ^$out           # outline tag at start of line
-              (.*?)           # $2 - content of that line
-              (?:\n|$)        # end of that line or file
+              (.*?            # $2 - content of that line
+                (?:\n|$)      # end of that line or file
+              )
               )
               |
               (?:
@@ -416,11 +417,11 @@ sub split_text {
             else {
 
                 if(s/^($CHOMP_FLAGS)?(\s*)//so && $2) {
-                  my $chomped = $2;
-                  my $linecount = ($chomped =~ tr/\n//); # newlines in chomped whitespace
-                  $linecount ||= 0;
-                  $prelines += $linecount;
-                  $dirlines -= $linecount;
+                    my $chomped = $2;
+                    my $linecount = ($chomped =~ tr/\n//); # newlines in chomped whitespace
+                    $linecount ||= 0;
+                    $prelines += $linecount;
+                    $dirlines -= $linecount;
                 }
                 # PRE_CHOMP: process whitespace before tag
                 $chomp = $1 ? $1 : $prechomp;
@@ -744,6 +745,8 @@ sub define_block {
     $self->debug("compiled block '$name':\n$block")
         if $self->{ DEBUG } & Template::Constants::DEBUG_PARSER;
 
+    warn "Block redefined: $name\n" if exists $defblock->{ $name };
+
     $defblock->{ $name } = $block;
 
     return undef;
@@ -952,21 +955,26 @@ sub _parse {
             or $status = ACCEPT;
 
         # use dummy sub if code ref doesn't exist
-        $code = sub { $_[1] }
-            unless $code;
+        if ( !$code ) {
+            $coderet = $len ? $stack->[ -$len ]->[1] : undef;
+        } else {
+            # $code = sub { $_[1] }
+            #     unless $code;
 
-        @codevars = $len
-                ?   map { $_->[1] } @$stack[ -$len .. -1 ]
-                :   ();
+            @codevars = $len
+                    ?   map { $_->[1] } @$stack[ -$len .. -1 ]
+                    :   ();
 
-        eval {
-            $coderet = &$code( $self, @codevars );
-        };
-        if ($@) {
-            my $err = $@;
-            chomp $err;
-            return $self->_parse_error($err);
+            eval {
+                $coderet = &$code( $self, @codevars );
+            };
+            if ($@) {
+                my $err = $@;
+                chomp $err;
+                return $self->_parse_error($err);
+            }
         }
+
 
         # reduce stack by $len
         splice(@$stack, -$len, $len);
@@ -1021,32 +1029,6 @@ sub _parse_error {
 
     return $self->error("line $line: $msg");
 }
-
-
-#------------------------------------------------------------------------
-# _dump()
-#
-# Debug method returns a string representing the internal state of the
-# object.
-#------------------------------------------------------------------------
-
-sub _dump {
-    my $self = shift;
-    my $output = "[Template::Parser] {\n";
-    my $format = "    %-16s => %s\n";
-    my $key;
-
-    foreach $key (qw( START_TAG END_TAG TAG_STYLE ANYCASE INTERPOLATE
-                      PRE_CHOMP POST_CHOMP V1DOLLAR )) {
-        my $val = $self->{ $key };
-        $val = '<undef>' unless defined $val;
-        $output .= sprintf($format, $key, $val);
-    }
-
-    $output .= '}';
-    return $output;
-}
-
 
 1;
 
@@ -1199,7 +1181,7 @@ Andy Wardley E<lt>abw@wardley.orgE<gt> L<http://wardley.org/>
 
 =head1 COPYRIGHT
 
-Copyright (C) 1996-2007 Andy Wardley.  All Rights Reserved.
+Copyright (C) 1996-2022 Andy Wardley.  All Rights Reserved.
 
 This module is free software; you can redistribute it and/or
 modify it under the same terms as Perl itself.

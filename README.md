@@ -1,18 +1,15 @@
+[![](https://github.com/abw/Template2/workflows/linux/badge.svg)](https://github.com/abw/Template2/actions) [![](https://github.com/abw/Template2/workflows/macos/badge.svg)](https://github.com/abw/Template2/actions)
 
-                            Template Toolkit
+# Template Toolkit
 
-                              Version 2.27
+Version 3.102, August 2022
 
-                             December 2016
+Copyright (C) 1996-2022 Andy Wardley.  All Rights Reserved
 
-        Copyright (C) 1996-2016 Andy Wardley.  All Rights Reserved
+This is free software; you can redistribute it and/or
+modify it under the same terms as Perl itself.
 
-          This is free software; you can redistribute it and/or
-             modify it under the same terms as Perl itself.
-
-
-INSTALLATION
-------------
+# Installation
 
 If you have the CPAN module installed then you can install the Template
 Toolkit from the command line like so:
@@ -23,9 +20,7 @@ Please see the separate INSTALL file for further information on installing
 the Template Toolkit, including what to do if you don't have the CPAN
 module installed, and/or installation on MS Windows.
 
-
-DESCRIPTION
------------
+# Description
 
 The Template Toolkit is a collection of modules which implement a
 fast, flexible, powerful and extensible template processing system.
@@ -41,8 +36,39 @@ simplify the process of creating and managing static web content and
 other offline document systems.
 
 
-WHAT'S NEW?
------------
+# What's New?
+
+Version 3.102 Various performance improvements. Update docs on complex keys. Remove unncessary imports for modern Perls.
+
+Version 3.101 Added meta() method to Template::Document and fixed
+incorrect line numbers when using outline tags
+
+Version 3.100 Maintenance release: several fixes, documentation improvements
+and ttree updates.
+
+Version 3.009 revert "Allow SET to have FILTER used in it"
+
+Version 3.008 fixes some testing issue with CGI and taint issues.
+
+Version 3.007 fixes a cpanm issue.
+
+Version 3.006 adds an encoding option to Datafile plugin
+and refresh the contributor list and copyrights for 2020.
+
+Version 3.004 enforced three-args open.
+
+Version 3.003 fixes some compatibility issues with several Plugins.
+
+Version 3.002 is a maintenance release fixing a warning during install.
+
+Version 3.001 officially drops Perl 5.6 support.
+
+Version 3.000 provides several performance improvements.
+
+Version 2.29 is a maintenance release fixing a cycling weaken issue.
+
+Version 2.28 is a maintenance release fixing some minor bugs and warnings.
+GitHub is now the official bug tacker tool for the project.
 
 Version 2.27 is a maintenance release fixing some minor bugs and warnings.
 
@@ -132,9 +158,7 @@ of minor bug fixes.
 See the Changes file for further details of the changes in these and
 earlier releases.
 
-
-GENERAL FEATURES
-----------------
+# General Features
 
 Some of the key features of the Template Toolkit are listed below.
 See the documentation for further detail.
@@ -187,8 +211,7 @@ See the documentation for further detail.
   * standard filters for html, case folding, regex search and replace, etc.
 
 
-DOCUMENTATION
--------------
+# Documentation
 
 The Template Toolkit is provided with enough documentation to keep all
 but the most voracious reader happy for quite some time.
@@ -209,7 +232,7 @@ e.g.
     perldoc Template
 
 If you're using a Unix based system then the pages should also be
-converted to manpages suring the 'make install'.  Thus, you can also:
+converted to manpages during 'make install'.  Thus, you can also:
 
     man Template
 
@@ -277,9 +300,7 @@ it's usually marked as such.  In particular, the documentation for the
 internals (Template::Manual::Internals) and FAQ (Template::FAQ) are
 perpetually under construction.
 
-
-SOURCE CODE
------------
+# Source Code
 
 The source code for the Template Toolkit is maintained in a public git
 repository at github:
@@ -297,8 +318,7 @@ mailing list first (see below). Don't forget to update the documentation and
 tests where relevant
 
 
-SUPPORT
--------
+# Support
 
 The Template Toolkit mailing list provides a forum for discussing
 issues relating to the use and abuse of the Template Toolkit.  There
@@ -310,40 +330,24 @@ have been answered.
 
 To subscribe to the mailing list, send an email to:
 
-    templates-request@template-toolkit.org
+    template-toolkit+subscribe@groups.io
 
-with the message 'subscribe' in the body.  You can also use the web
-interface to subscribe or browse the archives:
+You can also use the web interface:
 
-    http://mail.template-toolkit.org/mailman/listinfo/templates
-
-A low-volume, moderated mailing list exists for announcements about new
-releases of the Template Toolkit and related products.  To subscribe, send
-an email to:
-
-    templates-announce-request@template-toolkit.org
-
-with the message 'subscribe' in the body.  A web interface also exists
-for subscription and browsing the archives:
-
-    http://mail.template-toolkit.org/mailman/listinfo/templates-announce
+    https://groups.io/g/template-toolkit
 
 For information about commercial support and consultancy for the Template
 Toolkit, please contact the author.
 
-
-AUTHOR
-------
+# Author
 
 The Template Toolkit was written by Andy Wardley <abw@wardley.org> with
 the invaluable assistance and contributions from many other people.
 See Template::Manual::Credits for details.
 
+# Copyright
 
-COPYRIGHT
----------
-
-Copyright (C) 1996-2014 Andy Wardley.  All Rights Reserved.
+Copyright (C) 1996-2022 Andy Wardley.  All Rights Reserved.
 
 This is free software; you can redistribute it and/or modify it under
 the same terms as Perl itself.

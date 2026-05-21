@@ -9,7 +9,7 @@
 #   Andy Wardley   <abw@wardley.org>
 #
 # COPYRIGHT
-#   Copyright (C) 2002-2007 Andy Wardley.  All Rights Reserved.
+#   Copyright (C) 2002-2022 Andy Wardley.  All Rights Reserved.
 #
 #   This module is free software; you can redistribute it and/or
 #   modify it under the same terms as Perl itself.
@@ -22,16 +22,16 @@ use strict;
 use warnings;
 use base 'Template::Plugin';
 
-our $VERSION = 1.16;
+our $VERSION = '3.100';
 our $AUTOLOAD;
 
 
 #------------------------------------------------------------------------
 # new($context, \%config)
 #
-# This constructor method creates a simple, empty object to act as a 
+# This constructor method creates a simple, empty object to act as a
 # receiver for future object calls.  No doubt there are many interesting
-# configuration options that might be passed, but I'll leave that for 
+# configuration options that might be passed, but I'll leave that for
 # someone more knowledgable in these areas to contribute...
 #------------------------------------------------------------------------
 
@@ -52,10 +52,10 @@ sub hex   { shift; CORE::hex($_[0]);          }
 sub int   { shift; CORE::int($_[0]);          }
 sub log   { shift; CORE::log($_[0]);          }
 sub oct   { shift; CORE::oct($_[0]);          }
-sub rand  { shift; CORE::rand($_[0]);         }
+sub rand  { shift; @_ ? CORE::rand($_[0]) : CORE::rand(); }
 sub sin   { shift; CORE::sin($_[0]);          }
 sub sqrt  { shift; CORE::sqrt($_[0]);         }
-sub srand { shift; CORE::srand($_[0]);        }
+sub srand { shift; @_ ? CORE::srand($_[0]) : CORE::srand(); }
 
 # Use the Math::TrulyRandom module
 # XXX This is *sloooooooowwwwwwww*
@@ -222,7 +222,7 @@ Andy Wardley E<lt>abw@wardley.orgE<gt> L<http://wardley.org/>
 
 =head1 COPYRIGHT
 
-Copyright (C) 1996-2007 Andy Wardley.  All Rights Reserved.
+Copyright (C) 1996-2022 Andy Wardley.  All Rights Reserved.
 
 This module is free software; you can redistribute it and/or
 modify it under the same terms as Perl itself.

@@ -1,8 +1,45 @@
-libtemplate-perl (2.27-deepin1) unstable; urgency=medium
+libtemplate-perl (3.102-3) unstable; urgency=medium
 
-  * Rebuild
+  * Team upload.
+  * Add patch from upstream Git to escape single quotes in HTML filter.
+    Fixes CVE-2026-5090: allows HTML and JavaScript to be injected.
+    (Closes: #1137160)
 
- -- Deepin Packages Builder <packages@deepin.org>  Mon, 14 Nov 2022 17:46:40 +0800
+ -- gregor herrmann <gregoa@debian.org>  Wed, 20 May 2026 16:44:18 +0200
+
+libtemplate-perl (3.102-2) unstable; urgency=medium
+
+  * Team upload.
+  * Add libtemplate-plugin-cgi-perl to Suggests after
+    Template::Plugin::CGI was split out into a separate distribution.
+    Cf. #1133259
+  * Update debian/upstream/metadata.
+  * Declare compliance with Debian Policy 4.7.4.
+  * Remove «Priority: optional», which is the current default.
+  * Enable all hardening flags.
+  * Enable more autopkgtests.
+
+ -- gregor herrmann <gregoa@debian.org>  Sat, 11 Apr 2026 12:21:54 +0200
+
+libtemplate-perl (3.102-1) unstable; urgency=medium
+
+  * New upstream version
+    Closes: #1087106, #1081785
+  * Maintain package in Debian Perl Group
+    Closes: #1112487
+  * d/watch: version=4
+  * Standards-Version: 4.7.2 (routine-update)
+  * debhelper-compat 13 (routine-update)
+  * Remove trailing whitespace in debian/changelog (routine-update)
+  * Remove trailing whitespace in debian/rules (routine-update)
+  * rename debian/NEWS.Debian debian/NEWS (routine-update)
+  * Fix installation of docs
+  * d/copyright: DEP5
+  * Update Build-Depends according to dh-make-perl
+     - Build-Depends: perl-xs-dev (Closes: #1102856)
+     - Annotate <!nocheck>
+
+ -- Andreas Tille <tille@debian.org>  Sat, 20 Sep 2025 06:45:30 +0200
 
 libtemplate-perl (2.27-1) unstable; urgency=low
 
@@ -90,7 +127,7 @@ libtemplate-perl (2.14-1) unstable; urgency=low
 
   * New upstream release. Closes: #230417
   * Adds suggests for several plugins. Closes: #226933
-  * Gives full paths for LaTeX and co. Closes: #246272 
+  * Gives full paths for LaTeX and co. Closes: #246272
 
  -- Benjamin Hill (Mako) <mako@debian.org>  Sat,  4 Dec 2004 20:56:28 -0500
 
@@ -98,7 +135,7 @@ libtemplate-perl (2.13-1) unstable; urgency=low
 
   * New upstream release. Closes: #230417
   * Fix LaTeX and related path issues. Closes: #246272
- 
+
  -- Benjamin Hill (Mako) <mako@debian.org>  Sun, 16 May 2004 19:01:07 -0300
 
 libtemplate-perl (2.10-1) unstable; urgency=low
@@ -141,7 +178,7 @@ libtemplate-perl (2.06-2) unstable; urgency=low
 libtemplate-perl (2.06-1) unstable; urgency=low
 
   * New upstream release. Closes: #128762
-  
+
  -- Benjamin Hill (Mako) <mako@debian.org>  Thu, 21 Feb 2002 01:05:58 +0000
 
 libtemplate-perl (2.05-1) unstable; urgency=low

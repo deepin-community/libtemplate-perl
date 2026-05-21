@@ -15,7 +15,7 @@
 
 use strict;
 use lib qw( ./lib ../lib );
-use vars qw( $DEBUG );
+our $DEBUG;
 use Template::Test;
 $^W = 1;
 
@@ -80,6 +80,16 @@ $VAR1 = {<br>
 
 -- expect --
 >> $bob1 = {
->>   'baz' => 'boo'
->> };
+>>           'baz' => 'boo'
+>>         };
+
+-- test --
+[% USE Dumper -%]
+[% Dumper.dump(params) -%]
+
+-- expect --
+$VAR1 = {
+          'baz' => 'boo'
+        };
+
 

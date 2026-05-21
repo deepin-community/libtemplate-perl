@@ -1,23 +1,29 @@
-This package was debianized by Benjamin Mako Hill <mako@debian.org> on
-Sun,  4 Nov 2001 19:21:03 -0500.
+Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
+Source: https://metacpan.org/release/Template-Toolkit
+Upstream-Contact: Andy Wardley <abw@wardley.org>
+Upstream-Name: Template-Toolkit
 
-The sources used to make this package were obtained from, and are
-available at: http://www.template-toolkit.org/download/
+Files: *
+Copyright: 1996-2001 Andy Wardley <abw@wardley.org>.  All Rights Reserved.
+           1998-2001 Canon Research Centre Europe Ltd.
+License: Artistic or GPL-1+
 
-Upstream Author: Andy Wardley <abw@kfs.org>
+Files: debian/*
+Copyright: 2001-2018 Benjamin Mako Hill <mako@debian.org>
+License: Artistic or GPL-1+
 
-Copyright:
+License: Artistic
+ This program is free software; you can redistribute it and/or modify
+ it under the terms of the Artistic License, which comes with Perl.
+ .
+ On Debian systems, the complete text of the Artistic License can be
+ found in `/usr/share/common-licenses/Artistic'.
 
-Copyright (C) 1996-2001 Andy Wardley.  All Rights Reserved.
-Copyright (C) 1998-2001 Canon Research Centre Europe Ltd.
-
-This is free software; you can redistribute it and/or modify it under
-the same terms as Perl itself.
-
-On Debian GNU/Linux systems, Perl's licensing is described in this file:
-  /usr/share/doc/perl/copyright
-
-You can find the Artistic License and the GNU GPL Version 2 (the two
-licenses that Perl and this package are distributed under here:
-  /usr/share/common-licenses/Artistic
-  /usr/share/common-licenses/GPL-2
+License: GPL-1+
+ This program is free software; you can redistribute it and/or modify
+ it under the terms of the GNU General Public License as published by
+ the Free Software Foundation; either version 1, or (at your option)
+ any later version.
+ .
+ On Debian systems, the complete text of version 1 of the GNU General
+ Public License can be found in `/usr/share/common-licenses/GPL-1'.
